@@ -13,16 +13,17 @@ class Conta:
     def saldo(self):
         return self._saldo
 
-
+    
     @property
     def numero(self):
         return self._numero
 
-
+    
     @property
     def agencia(self):
         return self._agencia
 
+    
     @property
     def cliente(self):
         return self._cliente
@@ -67,8 +68,7 @@ class ContaCorrente(Conta):
         self._limite = limite
         self._limite_saques = limite_saques
 
-
-
+    
     def sacar(self, valor):
         excedeu_saldo = valor > self._saldo
         excedeu_limite = valor > self._limite
@@ -112,7 +112,6 @@ class Deposito(Transacao):
             sucesso = conta.depositar(self._valor)
             if sucesso:
                 conta.historico.adicionar_transacao(self)
-
 
 
 class Saque(Transacao):
