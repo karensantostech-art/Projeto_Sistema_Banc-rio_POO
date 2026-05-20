@@ -24,6 +24,7 @@ class Conta:
     def agencia(self):
         return self._agencia
 
+    
     @property
     def cliente(self):
         return self._cliente
@@ -69,7 +70,6 @@ class ContaCorrente(Conta):
         self._limite_saques = limite_saques
 
 
-
     def sacar(self, valor):
         excedeu_saldo = valor > self._saldo
         excedeu_limite = valor > self._limite
@@ -113,7 +113,6 @@ class Deposito(Transacao):
             sucesso = conta.depositar(self._valor)
             if sucesso:
                 conta.historico.adicionar_transacao(self)
-
 
 
 class Saque(Transacao):
@@ -199,7 +198,6 @@ def recuperar_conta_cliente(cliente):
     return cliente.contas[0]
 
 
-
 def depositar(clientes):
     cpf = input('Digite seu CPF: ')
     cliente = filtrar_usuario(cpf, clientes)
@@ -215,6 +213,7 @@ def depositar(clientes):
         return
 
     cliente.realizar_transacao(conta, transacao)
+
 
 def sacar(clientes):
     cpf = input('Digite seu CPF: ')
